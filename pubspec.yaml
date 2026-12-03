@@ -1,0 +1,30 @@
+name: jayesh_flutter_portfolio
+description: Professional Portfolio Website for Job Applications
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  google_fonts: ^6.2.1
+  url_launcher: ^6.2.6
+  flutter_animate: ^4.5.1
+  smooth_page_indicator: ^1.1.0
+  firebase_core: ^3.12.1
+  cloud_firestore: ^5.6.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/icons/
