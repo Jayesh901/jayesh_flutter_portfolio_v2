@@ -36,7 +36,7 @@ class WidgetAbout extends StatelessWidget {
             alignment: WrapAlignment.center,
             children: [
               _buildStatCard(context, '1+', 'Years Experience as Freelancer', Icons.stars_rounded, const Color(0xFF6366F1)),
-              _buildStatCard(context, '3+', 'Apps Published', Icons.rocket_launch_rounded, const Color(0xFF06B6D4)),
+              //_buildStatCard(context, '3+', 'Apps Published', Icons.rocket_launch_rounded, const Color(0xFF06B6D4)),
               _buildStatCard(context, '99%', 'Client Satisfaction', Icons.sentiment_very_satisfied_rounded, const Color(0xFF10B981)),
               _buildStatCard(context, '100%', 'Clean Architecture', Icons.code_rounded, const Color(0xFFEC4899)),
             ],

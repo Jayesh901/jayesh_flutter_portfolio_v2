@@ -6,7 +6,7 @@ class WidgetExperience extends StatelessWidget {
 
   final List<Map<String, dynamic>> experiences = const [
     {
-      'role': 'Freelancer Flutter Android App',
+      'Project': 'Restaurants management App',
       'duration': 'Sept 2026 - Present',
       'location': 'Bhopal / India',
       'description':
