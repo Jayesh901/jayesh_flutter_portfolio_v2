@@ -12,9 +12,12 @@ class WidgetSkills extends StatefulWidget {
 
 class _WidgetSkillsState extends State<WidgetSkills> with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
-  int _selectedSkillIndex = 0; // Default to first skill so side panel is active immediately
+  int _selectedSkillIndex = 0;
+  int _autoTourIndex = 0;
   int? _jumpingNodeIndex;
-  Timer? _jumpTimer;
+  Timer? _autoTourTimer;
+  Timer? _interactionPauseTimer;
+  bool _isUserInteracting = false;
 
   // 3D Rotation Angles for Drag Interaction
   double _rotationAngleX = 0.2;
@@ -97,15 +100,17 @@ class _WidgetSkillsState extends State<WidgetSkills> with SingleTickerProviderSt
       duration: const Duration(seconds: 12),
     )..repeat();
 
-    // Every 2 seconds, trigger a jump/bounce on a random node
-    _jumpTimer = Timer.periodic(const Duration(seconds: 2), (timer) {
-      if (mounted) {
+    // Automated Tour: Every 2 seconds, jump to the next node and show its description
+    _autoTourTimer = Timer.periodic(const Duration(seconds: 2), (timer) {
+      if (mounted && !_isUserInteracting) {
         setState(() {
-          _jumpingNodeIndex = math.Random().nextInt(skills.length);
+          _autoTourIndex = (_autoTourIndex + 1) % skills.length;
+          _selectedSkillIndex = _autoTourIndex;
+          _jumpingNodeIndex = _autoTourIndex;
         });
-        // Reset jump after 500ms
-        Future.delayed(const Duration(milliseconds: 500), () {
-          if (mounted) {
+        // Reset jump after 600ms
+        Future.delayed(const Duration(milliseconds: 600), () {
+          if (mounted && !_isUserInteracting) {
             setState(() {
               _jumpingNodeIndex = null;
             });
@@ -118,8 +123,36 @@ class _WidgetSkillsState extends State<WidgetSkills> with SingleTickerProviderSt
   @override
   void dispose() {
     _controller.dispose();
-    _jumpTimer?.cancel();
+    _autoTourTimer?.cancel();
+    _interactionPauseTimer?.cancel();
     super.dispose();
+  }
+
+  void _onUserInteraction(int clickedIndex) {
+    setState(() {
+      _isUserInteracting = true;
+      _autoTourIndex = clickedIndex;
+      _selectedSkillIndex = clickedIndex;
+      _jumpingNodeIndex = clickedIndex;
+    });
+
+    Future.delayed(const Duration(milliseconds: 600), () {
+      if (mounted) {
+        setState(() {
+          _jumpingNodeIndex = null;
+        });
+      }
+    });
+
+    // Resume auto tour after 8 seconds of inactivity
+    _interactionPauseTimer?.cancel();
+    _interactionPauseTimer = Timer(const Duration(seconds: 8), () {
+      if (mounted) {
+        setState(() {
+          _isUserInteracting = false;
+        });
+      }
+    });
   }
 
   @override
@@ -139,9 +172,9 @@ class _WidgetSkillsState extends State<WidgetSkills> with SingleTickerProviderSt
           // Section Header
           _buildSectionHeader(
             context,
-            badge: '3D INTERACTIVE COSMOGRAPH',
+            badge: 'MY SKILLS',
             title: 'Tech Cosmos & Neural Web',
-            subtitle: 'Rotate the 3D sphere and click any skill node to instantly inspect its mastery and details on the side panel!',
+            subtitle: 'Automatically cycles through all 8 skills every 2 seconds with live description updates! Tap any node to inspect manually.',
           ),
 
           const SizedBox(height: 40),
@@ -180,8 +213,11 @@ class _WidgetSkillsState extends State<WidgetSkills> with SingleTickerProviderSt
                     borderRadius: BorderRadius.circular(28),
                     child: GestureDetector(
                       onPanStart: (details) {
-                        _dragStartX = details.localPosition.dx;
-                        _dragStartY = details.localPosition.dy;
+                        setState(() {
+                          _isUserInteracting = true;
+                          _dragStartX = details.localPosition.dx;
+                          _dragStartY = details.localPosition.dy;
+                        });
                       },
                       onPanUpdate: (details) {
                         setState(() {
@@ -225,14 +261,18 @@ class _WidgetSkillsState extends State<WidgetSkills> with SingleTickerProviderSt
                                 color: Colors.black.withValues(alpha: 0.3),
                                 borderRadius: BorderRadius.circular(20),
                               ),
-                              child: const Row(
+                              child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Icon(Icons.rotate_right_rounded, size: 14, color: Color(0xFF22D3EE)),
-                                  SizedBox(width: 6),
+                                  Icon(
+                                    _isUserInteracting ? Icons.pause_rounded : Icons.auto_awesome_rounded,
+                                    size: 14,
+                                    color: const Color(0xFF22D3EE),
+                                  ),
+                                  const SizedBox(width: 6),
                                   Text(
-                                    'Drag to rotate • Click any node',
-                                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Colors.white70),
+                                    _isUserInteracting ? 'Manual Mode (Tour paused)' : 'Auto-Tour Active (Jumping every 2s)',
+                                    style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Colors.white70),
                                   ),
                                 ],
                               ),
@@ -431,10 +471,8 @@ class _WidgetSkillsState extends State<WidgetSkills> with SingleTickerProviderSt
       }
     }
 
-    if (clickedIndex != null && clickedIndex != _selectedSkillIndex) {
-      setState(() {
-        _selectedSkillIndex = clickedIndex!;
-      });
+    if (clickedIndex != null) {
+      _onUserInteraction(clickedIndex);
     }
   }
 
@@ -543,7 +581,6 @@ class Cosmograph3DPainter extends CustomPainter {
       final y2 = y * cosX - z1 * sinX;
       final z2 = y * sinX + z1 * cosX;
 
-      // Check if this node is currently jumping/bouncing
       final bool isJumping = jumpingIndex == i;
       final double jumpOffset = isJumping ? -18.0 : 0.0;
 

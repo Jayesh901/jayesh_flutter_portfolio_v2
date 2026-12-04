@@ -6,30 +6,21 @@ class WidgetExperience extends StatelessWidget {
 
   final List<Map<String, dynamic>> experiences = const [
     {
-      'role': 'Senior Flutter Engineer',
-      'company': 'TechCorp Solutions',
-      'duration': 'Jan 2023 - Present',
-      'location': 'Remote / India',
+      'role': 'Freelancer Flutter Android App',
+      'duration': 'Sept 2026 - Present',
+      'location': 'Bhopal / India',
       'description':
-          'Leading cross-platform development for high-traffic enterprise applications. Designed modular Clean Architecture with BLoC state management, reducing build times by 40% and boosting app performance.',
+          'Leading cross-platform development for high-traffic Restaurants applications. Designed modular Clean Architecture with BLoC state management, reducing build times by 40% and boosting app performance.',
       'tech': ['Flutter 3.x', 'BLoC', 'Clean Architecture', 'Firebase', 'CI/CD'],
     },
     {
-      'role': 'Flutter Mobile Developer',
-      'company': 'InnovateTech Solutions',
-      'duration': 'Jun 2021 - Dec 2022',
-      'location': 'India',
-      'description':
-          'Engineered e-commerce & fintech mobile applications with real-time payment gateway integration (Stripe, Razorpay). Integrated REST APIs, offline-first caching using Hive, and smooth custom UI animations.',
-      'tech': ['Flutter', 'Provider', 'REST APIs', 'Razorpay', 'Hive'],
-    },
-    {
-      'role': 'Junior Flutter Developer',
-      'company': 'StartupXYZ Tech Labs',
-      'duration': 'Jan 2021 - May 2021',
-      'description': 'Developed MVP applications for mobile startup clients. Built reusable component libraries, integrated Firebase Authentication, Firestore, and Push Notifications.',
-      'tech': ['Flutter', 'Dart', 'Firebase Auth', 'Push Notifications'],
-    },
+      'College Project': 'Real Time Data Visualization Applications',
+      'duration': 'March 2025 - May 2025',
+      'location': 'Indore / India',
+      'company': 'IPS Academy, SOC Department',
+      'description': 'Developed Real Time Data Visualization Applications for IPS Academy, SOC Department. Built reusable component libraries, integrated Firebase Authentication, Firestore, and Push Notifications.',
+      'tech': ['Flutter', 'Dart', 'Firebase Auth', 'Push Notifications', 'SupaBase'],
+    }
   ];
 
   @override
@@ -49,7 +40,7 @@ class WidgetExperience extends StatelessWidget {
           _buildSectionHeader(
             context,
             badge: 'CAREER TIMELINE',
-            title: 'Professional Experience',
+            title: 'Professional Experience & Projects',
             subtitle:
                 'My track record in designing, building, and scaling mobile applications.',
           ),
@@ -134,6 +125,9 @@ class WidgetExperience extends StatelessWidget {
   ) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final List<String> techList = List<String>.from(exp['tech']);
+    final String title = exp['role'] ?? exp['College Project'] ?? 'Project / Role';
+    final String subtitle = exp['company'] ?? (exp.containsKey('College Project') ? 'IPS Academy, SOC Department' : 'Freelance');
+    final String location = exp['location'] ?? 'India';
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 28),
@@ -222,7 +216,7 @@ class WidgetExperience extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          exp['role'],
+                          title,
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w800,
@@ -240,7 +234,7 @@ class WidgetExperience extends StatelessWidget {
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Text(
-                          exp['duration'],
+                          exp['duration'] ?? '',
                           style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
@@ -252,7 +246,7 @@ class WidgetExperience extends StatelessWidget {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    '${exp['company']} • ${exp['location']}',
+                    '$subtitle • $location',
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
@@ -261,7 +255,7 @@ class WidgetExperience extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    exp['description'],
+                    exp['description'] ?? '',
                     style: TextStyle(
                       fontSize: 14,
                       height: 1.6,
