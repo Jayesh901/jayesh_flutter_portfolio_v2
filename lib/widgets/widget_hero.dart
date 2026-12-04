@@ -274,13 +274,29 @@ class WidgetHero extends StatelessWidget {
               ),
 
               // GitHub Button
-              IconButton.filledTonal(
+              OutlinedButton.icon(
                 onPressed: () => _launchURL('https://github.com/Jayesh901'),
-                icon: const Icon(Icons.code_rounded),
-                style: IconButton.styleFrom(
-                  padding: const EdgeInsets.all(16),
+                icon: Icon(
+                  Icons.code_rounded,
+                  color: isDark ? const Color(0xFF38BDF8) : const Color(0xFF4F46E5),
+                  size: 20,
                 ),
-                tooltip: 'GitHub Profile',
+                label: Text(
+                  'GitHub',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: isDark ? const Color(0xFF38BDF8) : const Color(0xFF4F46E5),
+                  ),
+                ),
+                style: OutlinedButton.styleFrom(
+                  side: BorderSide(
+                    color: isDark ? const Color(0xFF38BDF8) : const Color(0xFF4F46E5),
+                    width: 2,
+                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+                ),
               ),
             ],
           ).animate().fadeIn(duration: 600.ms, delay: 500.ms),

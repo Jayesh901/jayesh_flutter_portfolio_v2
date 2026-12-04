@@ -31,8 +31,9 @@ class WidgetAbout extends StatelessWidget {
 
           // Stat Cards Grid
           Wrap(
-            spacing: 30,
-            runSpacing: 30,
+            spacing: 20,
+            runSpacing: 20,
+            alignment: WrapAlignment.center,
             children: [
               _buildStatCard(context, '1+', 'Years Experience as Freelancer', Icons.stars_rounded, const Color(0xFF6366F1)),
               _buildStatCard(context, '3+', 'Apps Published', Icons.rocket_launch_rounded, const Color(0xFF06B6D4)),
@@ -94,7 +95,7 @@ class WidgetAbout extends StatelessWidget {
                     _buildInfoDetail(context, 'Location:', 'India (Remote Available)'),
                     _buildInfoDetail(context, 'Experience:', '1+ Years as Freelancer Developer'),
                     _buildInfoDetail(context, 'Availability:', 'Immediate Joiner'),
-                  _buildInfoDetail(context, 'Education:', 'Bachelor Of Computer Application,Masters Of Computer Application'),
+                    _buildInfoDetail(context, 'Education:', 'Bachelor Of Computer Application, Masters Of Computer Application'),
                   ],
                 ),
               ],
@@ -221,27 +222,30 @@ class WidgetAbout extends StatelessWidget {
   Widget _buildInfoDetail(BuildContext context, String title, String value) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          title,
-          style: TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.bold,
-            color: isDark ? Colors.grey[400] : Colors.grey[600],
+    return Container(
+      constraints: const BoxConstraints(maxWidth: 500),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.bold,
+              color: isDark ? Colors.grey[400] : Colors.grey[600],
+            ),
           ),
-        ),
-        const SizedBox(width: 6),
-        Text(
-          value,
-          style: TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
-            color: isDark ? const Color(0xFF38BDF8) : const Color(0xFF4F46E5),
+          const SizedBox(height: 2),
+          Text(
+            value,
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: isDark ? const Color(0xFF38BDF8) : const Color(0xFF4F46E5),
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

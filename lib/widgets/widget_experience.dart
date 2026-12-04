@@ -135,11 +135,12 @@ class WidgetExperience extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final List<String> techList = List<String>.from(exp['tech']);
 
-    return IntrinsicHeight(
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 28),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Timeline Indicator
+          // Timeline Indicator Column
           Column(
             children: [
               Container(
@@ -169,19 +170,18 @@ class WidgetExperience extends StatelessWidget {
                 ),
               ),
               if (!isLast)
-                Expanded(
-                  child: Container(
-                    width: 2,
-                    margin: const EdgeInsets.symmetric(vertical: 6),
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          const Color(0xFF6366F1),
-                          const Color(0xFF22D3EE).withValues(alpha: 0.3),
-                        ],
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                      ),
+                Container(
+                  width: 2,
+                  height: 180,
+                  margin: const EdgeInsets.symmetric(vertical: 6),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        const Color(0xFF6366F1),
+                        const Color(0xFF22D3EE).withValues(alpha: 0.3),
+                      ],
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
                     ),
                   ),
                 ),
@@ -193,7 +193,6 @@ class WidgetExperience extends StatelessWidget {
           // Experience Card Content
           Expanded(
             child: Container(
-              margin: const EdgeInsets.only(bottom: 28),
               padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(
                 color: isDark
