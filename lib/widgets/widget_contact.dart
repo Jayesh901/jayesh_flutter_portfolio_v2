@@ -34,7 +34,7 @@ class _WidgetContactState extends State<WidgetContact> {
         _isSending = true;
       });
 
-      // 1. Save Message to Firebase Firestore Database (Guaranteed delivery)
+      // 1. Save Message to Firebase Firestore Database (Backup & Reliability)
       try {
         await FirebaseFirestore.instance.collection('contact_messages').add({
           'name': _nameController.text.trim(),
@@ -47,10 +47,11 @@ class _WidgetContactState extends State<WidgetContact> {
         debugPrint('Firestore save error: $e');
       }
 
-      // 2. Try to launch mailto client with explicit replace of '+' to '%20'
+      // 2. Launch mailto client with explicit %20 encoding for clean spaces (no + signs)
       final String subject = _subjectController.text.isNotEmpty
           ? _subjectController.text
           : 'Portfolio Inquiry from ${_nameController.text}';
+      
       final String body = 'Name: ${_nameController.text}\nEmail: ${_emailController.text}\n\nMessage:\n${_messageController.text}';
 
       final String encodedSubject = Uri.encodeComponent(subject).replaceAll('+', '%20');
@@ -81,7 +82,7 @@ class _WidgetContactState extends State<WidgetContact> {
                 Icon(Icons.check_circle_rounded, color: Colors.white),
                 SizedBox(width: 10),
                 Expanded(
-                  child: Text('Message successfully sent & saved to Firebase!'),
+                  child: Text('Redirecting to your email app & saving message!'),
                 ),
               ],
             ),
@@ -190,7 +191,7 @@ class _WidgetContactState extends State<WidgetContact> {
                     border: Border.all(
                       color: isDark
                           ? Colors.white.withValues(alpha: 0.1)
-                          : Colors.black.withValues(alpha: 0.08),
+                          : Colors.black.withValues(alpha: 0.06),
                     ),
                     boxShadow: [
                       BoxShadow(
