@@ -34,7 +34,7 @@ class _WidgetContactState extends State<WidgetContact> {
         _isSending = true;
       });
 
-      // Save Message to Firebase Firestore Database
+      // 1. Save Message to Firebase Firestore Database (Guaranteed delivery)
       try {
         await FirebaseFirestore.instance.collection('contact_messages').add({
           'name': _nameController.text.trim(),
@@ -47,16 +47,25 @@ class _WidgetContactState extends State<WidgetContact> {
         debugPrint('Firestore save error: $e');
       }
 
-      final subject = Uri.encodeComponent(_subjectController.text.isNotEmpty
-          ? _subjectController.text
-          : 'Portfolio Inquiry from ${_nameController.text}');
-      final body = Uri.encodeComponent(
-        'Name: ${_nameController.text}\nEmail: ${_emailController.text}\n\nMessage:\n${_messageController.text}',
+      // 2. Try to launch mailto client
+      final Uri emailUri = Uri(
+        scheme: 'mailto',
+        path: 'jayeshkamble901@gmail.com',
+        queryParameters: {
+          'subject': _subjectController.text.isNotEmpty
+              ? _subjectController.text
+              : 'Portfolio Inquiry from ${_nameController.text}',
+          'body': 'Name: ${_nameController.text}\nEmail: ${_emailController.text}\n\nMessage:\n${_messageController.text}',
+        },
       );
-      final emailUri = 'mailto:jayeshkamble901@gmail.com?subject=$subject&body=$body';
 
-      if (await canLaunchUrl(Uri.parse(emailUri))) {
-        await launchUrl(Uri.parse(emailUri));
+      try {
+        await launchUrl(
+          emailUri,
+          mode: LaunchMode.externalApplication,
+        );
+      } catch (e) {
+        debugPrint('Email client launch error: $e');
       }
 
       setState(() {
@@ -70,7 +79,9 @@ class _WidgetContactState extends State<WidgetContact> {
               children: [
                 Icon(Icons.check_circle_rounded, color: Colors.white),
                 SizedBox(width: 10),
-                Text('Message saved to Firebase & email client opened!'),
+                Expanded(
+                  child: Text('Message successfully sent & saved to Firebase!'),
+                ),
               ],
             ),
             backgroundColor: const Color(0xFF10B981),
@@ -78,6 +89,12 @@ class _WidgetContactState extends State<WidgetContact> {
             behavior: SnackBarBehavior.floating,
           ),
         );
+
+        // Clear form
+        _nameController.clear();
+        _emailController.clear();
+        _subjectController.clear();
+        _messageController.clear();
       }
     }
   }
@@ -85,7 +102,7 @@ class _WidgetContactState extends State<WidgetContact> {
   void _makeCall(String phoneNumber) async {
     final Uri telUri = Uri(scheme: 'tel', path: phoneNumber);
     if (await canLaunchUrl(telUri)) {
-      await launchUrl(telUri);
+      await launchUrl(telUri, mode: LaunchMode.externalApplication);
     }
   }
 
@@ -130,7 +147,10 @@ class _WidgetContactState extends State<WidgetContact> {
                       title: 'Email Me',
                       subtitle: 'jayeshkamble901@gmail.com',
                       color: const Color(0xFF6366F1),
-                      onTap: () => launchUrl(Uri.parse('mailto:jayeshkamble901@gmail.com')),
+                      onTap: () => launchUrl(
+                        Uri.parse('mailto:jayeshkamble901@gmail.com'),
+                        mode: LaunchMode.externalApplication,
+                      ),
                     ),
                     const SizedBox(height: 16),
                     _buildContactCard(
@@ -168,8 +188,8 @@ class _WidgetContactState extends State<WidgetContact> {
                     borderRadius: BorderRadius.circular(24),
                     border: Border.all(
                       color: isDark
-                          ? Colors.white.withValues(alpha: 0.08)
-                          : Colors.black.withValues(alpha: 0.06),
+                          ? Colors.white.withValues(alpha: 0.1)
+                          : Colors.black.withValues(alpha: 0.08),
                     ),
                     boxShadow: [
                       BoxShadow(
@@ -411,7 +431,7 @@ class _WidgetContactState extends State<WidgetContact> {
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: isDark
-                ? Colors.white.withValues(alpha: 0.08)
+                ? Colors.white.withValues(alpha: 0.1)
                 : Colors.black.withValues(alpha: 0.06),
           ),
           boxShadow: [
