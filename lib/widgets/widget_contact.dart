@@ -47,15 +47,15 @@ class _WidgetContactState extends State<WidgetContact> {
         debugPrint('Firestore save error: $e');
       }
 
-      // 2. Launch mailto client with explicit %20 encoding for clean spaces (no + signs)
+      // 2. Launch mailto client using Uri.encodeFull (guarantees %20 instead of + signs)
       final String subject = _subjectController.text.isNotEmpty
           ? _subjectController.text
           : 'Portfolio Inquiry from ${_nameController.text}';
       
       final String body = 'Name: ${_nameController.text}\nEmail: ${_emailController.text}\n\nMessage:\n${_messageController.text}';
 
-      final String encodedSubject = Uri.encodeComponent(subject).replaceAll('+', '%20');
-      final String encodedBody = Uri.encodeComponent(body).replaceAll('+', '%20');
+      final String encodedSubject = Uri.encodeFull(subject).replaceAll('+', '%20');
+      final String encodedBody = Uri.encodeFull(body).replaceAll('+', '%20');
 
       final Uri emailUri = Uri.parse(
         'mailto:jayeshkamble901@gmail.com?subject=$encodedSubject&body=$encodedBody',
@@ -505,7 +505,7 @@ class _WidgetContactState extends State<WidgetContact> {
       labelText: label,
       hintText: hint,
       hintStyle: TextStyle(
-        color: isDark ? Colors.grey[600] : Colors.grey[400],
+        color: isDark ? Colors.grey[600] : Colors.grey[700],
         fontSize: 13,
       ),
       prefixIcon: Icon(icon, color: const Color(0xFF6366F1), size: 20),
