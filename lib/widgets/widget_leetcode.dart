@@ -104,7 +104,7 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> with SingleTickerProvid
 
     return Container(
       padding: EdgeInsets.symmetric(
-        horizontal: isMobile ? 20 : 60,
+        horizontal: isMobile ? 16 : 60,
         vertical: 60,
       ),
       child: Column(
@@ -144,7 +144,7 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> with SingleTickerProvid
               final int ranking = stats['ranking'] ?? 5000000;
 
               return Container(
-                padding: const EdgeInsets.all(32),
+                padding: EdgeInsets.all(isMobile ? 20 : 32),
                 decoration: BoxDecoration(
                   color: isDark
                       ? const Color(0xFF151D2A).withValues(alpha: 0.8)
@@ -167,8 +167,11 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> with SingleTickerProvid
                 ),
                 child: Column(
                   children: [
-                    // Top Bar: LeetCode Brand Header
-                    Row(
+                    // Top Bar: Responsive LeetCode Brand Header
+                    Flex(
+                      direction: isMobile ? Axis.vertical : Axis.horizontal,
+                      crossAxisAlignment:
+                          isMobile ? CrossAxisAlignment.start : CrossAxisAlignment.center,
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Row(
@@ -182,17 +185,17 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> with SingleTickerProvid
                               child: const Icon(
                                 Icons.pie_chart_rounded,
                                 color: Color(0xFF6366F1),
-                                size: 30,
+                                size: 28,
                               ),
                             ),
-                            const SizedBox(width: 16),
+                            const SizedBox(width: 14),
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
                                   'LeetCode Analytics',
                                   style: TextStyle(
-                                    fontSize: 20,
+                                    fontSize: isMobile ? 18 : 20,
                                     fontWeight: FontWeight.w900,
                                     color: isDark ? Colors.white : Colors.black87,
                                   ),
@@ -201,7 +204,7 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> with SingleTickerProvid
                                 const Text(
                                   '@MOYmcq1WEc',
                                   style: TextStyle(
-                                    fontSize: 14,
+                                    fontSize: 13,
                                     fontWeight: FontWeight.w600,
                                     color: Color(0xFF38BDF8),
                                   ),
@@ -210,7 +213,9 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> with SingleTickerProvid
                             ),
                           ],
                         ),
+                        if (isMobile) const SizedBox(height: 16),
                         Container(
+                          width: isMobile ? double.infinity : null,
                           decoration: BoxDecoration(
                             gradient: const LinearGradient(
                               colors: [Color(0xFF6366F1), Color(0xFF06B6D4)],
@@ -249,8 +254,8 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> with SingleTickerProvid
                       children: [
                         // 3D Animated Pie Chart Painter
                         SizedBox(
-                          width: isMobile ? 260 : 300,
-                          height: isMobile ? 260 : 300,
+                          width: isMobile ? 220 : 300,
+                          height: isMobile ? 220 : 300,
                           child: AnimatedBuilder(
                             animation: _animController,
                             builder: (context, child) {
@@ -309,8 +314,8 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> with SingleTickerProvid
 
                     // Metrics Stat Cards Row
                     Wrap(
-                      spacing: 20,
-                      runSpacing: 20,
+                      spacing: 16,
+                      runSpacing: 16,
                       alignment: WrapAlignment.center,
                       children: [
                         _buildMetricCard(context, 'Total Solved', '$totalSolved', Icons.check_circle_rounded, const Color(0xFF00B8A3)),
@@ -396,7 +401,7 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> with SingleTickerProvid
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
         color: isDark ? const Color(0xFF0F172A) : Colors.grey[50],
         borderRadius: BorderRadius.circular(16),
@@ -408,8 +413,8 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> with SingleTickerProvid
           Row(
             children: [
               Container(
-                width: 14,
-                height: 14,
+                width: 12,
+                height: 12,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: color,
@@ -421,11 +426,11 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> with SingleTickerProvid
                   ],
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 10),
               Text(
                 label,
                 style: TextStyle(
-                  fontSize: 15,
+                  fontSize: 14,
                   fontWeight: FontWeight.bold,
                   color: isDark ? Colors.white : Colors.black87,
                 ),
@@ -437,7 +442,7 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> with SingleTickerProvid
               Text(
                 '$count',
                 style: TextStyle(
-                  fontSize: 16,
+                  fontSize: 15,
                   fontWeight: FontWeight.w900,
                   color: color,
                 ),
@@ -452,7 +457,7 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> with SingleTickerProvid
                 child: Text(
                   '$percentage%',
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 11,
                     fontWeight: FontWeight.bold,
                     color: color,
                   ),
@@ -475,8 +480,8 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> with SingleTickerProvid
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Container(
-      width: 180,
-      padding: const EdgeInsets.all(20),
+      width: 150,
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: isDark ? const Color(0xFF0F172A) : Colors.grey[50],
         borderRadius: BorderRadius.circular(20),
@@ -485,12 +490,12 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> with SingleTickerProvid
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, color: color, size: 26),
-          const SizedBox(height: 12),
+          Icon(icon, color: color, size: 24),
+          const SizedBox(height: 10),
           Text(
             value,
             style: TextStyle(
-              fontSize: 24,
+              fontSize: 20,
               fontWeight: FontWeight.w900,
               color: isDark ? Colors.white : Colors.black87,
             ),
@@ -499,7 +504,7 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> with SingleTickerProvid
           Text(
             label,
             style: TextStyle(
-              fontSize: 13,
+              fontSize: 12,
               fontWeight: FontWeight.w600,
               color: isDark ? Colors.grey[400] : Colors.grey[600],
             ),
@@ -603,7 +608,7 @@ class LeetCode3DPieChartPainter extends CustomPainter {
       text: '$totalSolved',
       style: TextStyle(
         color: isDark ? Colors.white : Colors.black87,
-        fontSize: 26,
+        fontSize: 24,
         fontWeight: FontWeight.w900,
       ),
     );
@@ -621,7 +626,7 @@ class LeetCode3DPieChartPainter extends CustomPainter {
       text: 'SOLVED',
       style: const TextStyle(
         color: Color(0xFF38BDF8),
-        fontSize: 11,
+        fontSize: 10,
         fontWeight: FontWeight.w800,
         letterSpacing: 1.2,
       ),
@@ -633,7 +638,7 @@ class LeetCode3DPieChartPainter extends CustomPainter {
     labelPainter.layout();
     labelPainter.paint(
       canvas,
-      Offset(center.dx - labelPainter.width / 2, center.dy + 12),
+      Offset(center.dx - labelPainter.width / 2, center.dy + 10),
     );
   }
 
