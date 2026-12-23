@@ -113,10 +113,10 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> with SingleTickerProvid
           // Section Title Header
           _buildSectionHeader(
             context,
-            badge: 'LEETCODE 3D PIE CHART',
-            title: 'Live Algorithmic Analytics',
+            badge: 'LEETCODE ANALYTICS',
+            title: 'Live Algorithmic Performance',
             subtitle:
-                'Interactive 3D/4D Pie Chart displaying live problem-solving breakdown, global rank, and difficulty distribution (@MOYmcq1WEc).',
+                'Interactive 3D Pie Chart displaying live problem-solving breakdown, global rank, and difficulty distribution (@MOYmcq1WEc).',
           ),
 
           const SizedBox(height: 40),
@@ -129,7 +129,7 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> with SingleTickerProvid
                 return const Center(
                   child: Padding(
                     padding: EdgeInsets.all(40.0),
-                    child: CircularProgressIndicator(color: Color(0xFFFFA116)),
+                    child: CircularProgressIndicator(color: Color(0xFF6366F1)),
                   ),
                 );
               }
@@ -147,18 +147,21 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> with SingleTickerProvid
                 padding: const EdgeInsets.all(32),
                 decoration: BoxDecoration(
                   color: isDark
-                      ? const Color(0xFF151D2A).withValues(alpha: 0.9)
-                      : Colors.white.withValues(alpha: 0.95),
+                      ? const Color(0xFF151D2A).withValues(alpha: 0.8)
+                      : Colors.white.withValues(alpha: 0.9),
                   borderRadius: BorderRadius.circular(28),
                   border: Border.all(
-                    color: const Color(0xFFFFA116).withValues(alpha: 0.4),
-                    width: 2,
+                    color: isDark
+                        ? Colors.white.withValues(alpha: 0.08)
+                        : Colors.black.withValues(alpha: 0.06),
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFFFFA116).withValues(alpha: 0.15),
-                      blurRadius: 30,
-                      offset: const Offset(0, 10),
+                      color: isDark
+                          ? Colors.black.withValues(alpha: 0.3)
+                          : Colors.black.withValues(alpha: 0.04),
+                      blurRadius: 20,
+                      offset: const Offset(0, 8),
                     )
                   ],
                 ),
@@ -173,12 +176,12 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> with SingleTickerProvid
                             Container(
                               padding: const EdgeInsets.all(12),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFFFA116).withValues(alpha: 0.2),
+                                color: const Color(0xFF6366F1).withValues(alpha: 0.15),
                                 borderRadius: BorderRadius.circular(16),
                               ),
                               child: const Icon(
                                 Icons.pie_chart_rounded,
-                                color: Color(0xFFFFA116),
+                                color: Color(0xFF6366F1),
                                 size: 30,
                               ),
                             ),
@@ -187,7 +190,7 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> with SingleTickerProvid
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'LeetCode Profile',
+                                  'LeetCode Analytics',
                                   style: TextStyle(
                                     fontSize: 20,
                                     fontWeight: FontWeight.w900,
@@ -200,21 +203,37 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> with SingleTickerProvid
                                   style: TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w600,
-                                    color: Color(0xFFFFA116),
+                                    color: Color(0xFF38BDF8),
                                   ),
                                 ),
                               ],
                             ),
                           ],
                         ),
-                        ElevatedButton.icon(
-                          onPressed: () => _launchURL('https://leetcode.com/u/MOYmcq1WEc/'),
-                          icon: const Icon(Icons.open_in_new_rounded, size: 16, color: Colors.white),
-                          label: const Text('View Profile', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFFFFA116),
-                            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                        Container(
+                          decoration: BoxDecoration(
+                            gradient: const LinearGradient(
+                              colors: [Color(0xFF6366F1), Color(0xFF06B6D4)],
+                            ),
+                            borderRadius: BorderRadius.circular(16),
+                            boxShadow: [
+                              BoxShadow(
+                                color: const Color(0xFF6366F1).withValues(alpha: 0.3),
+                                blurRadius: 12,
+                                offset: const Offset(0, 4),
+                              )
+                            ],
+                          ),
+                          child: ElevatedButton.icon(
+                            onPressed: () => _launchURL('https://leetcode.com/u/MOYmcq1WEc/'),
+                            icon: const Icon(Icons.open_in_new_rounded, size: 16, color: Colors.white),
+                            label: const Text('View Profile', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.transparent,
+                              shadowColor: Colors.transparent,
+                              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                            ),
                           ),
                         ),
                       ],
@@ -270,7 +289,7 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> with SingleTickerProvid
                                 label: 'Medium Solved',
                                 count: mediumSolved,
                                 percentage: totalSolved > 0 ? (mediumSolved / totalSolved * 100).toStringAsFixed(1) : '0',
-                                color: const Color(0xFFFFC01E),
+                                color: const Color(0xFF38BDF8),
                               ),
                               const SizedBox(height: 14),
                               _buildPieLegendCard(
@@ -278,7 +297,7 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> with SingleTickerProvid
                                 label: 'Hard Solved',
                                 count: hardSolved,
                                 percentage: totalSolved > 0 ? (hardSolved / totalSolved * 100).toStringAsFixed(1) : '0',
-                                color: const Color(0xFFFF375F),
+                                color: const Color(0xFF818CF8),
                               ),
                             ],
                           ),
@@ -294,7 +313,7 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> with SingleTickerProvid
                       runSpacing: 20,
                       alignment: WrapAlignment.center,
                       children: [
-                        _buildMetricCard(context, 'Total Solved', '$totalSolved', Icons.check_circle_rounded, const Color(0xFFFFA116)),
+                        _buildMetricCard(context, 'Total Solved', '$totalSolved', Icons.check_circle_rounded, const Color(0xFF00B8A3)),
                         _buildMetricCard(context, 'Global Rank', '#$ranking', Icons.emoji_events_rounded, const Color(0xFF6366F1)),
                         _buildMetricCard(context, 'Acceptance Rate', '${acceptanceRate.toStringAsFixed(1)}%', Icons.pie_chart_rounded, const Color(0xFF06B6D4)),
                       ],
@@ -325,8 +344,8 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> with SingleTickerProvid
           decoration: BoxDecoration(
             gradient: LinearGradient(
               colors: [
-                const Color(0xFFFFA116).withValues(alpha: 0.2),
                 const Color(0xFF6366F1).withValues(alpha: 0.2),
+                const Color(0xFF06B6D4).withValues(alpha: 0.2),
               ],
             ),
             borderRadius: BorderRadius.circular(20),
@@ -336,7 +355,7 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> with SingleTickerProvid
             style: const TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w800,
-              color: Color(0xFFFFA116),
+              color: Color(0xFF6366F1),
               letterSpacing: 1.2,
             ),
           ),
@@ -381,7 +400,7 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> with SingleTickerProvid
       decoration: BoxDecoration(
         color: isDark ? const Color(0xFF0F172A) : Colors.grey[50],
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: color.withValues(alpha: 0.4), width: 1.5),
+        border: Border.all(color: color.withValues(alpha: 0.3), width: 1.5),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -396,7 +415,7 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> with SingleTickerProvid
                   color: color,
                   boxShadow: [
                     BoxShadow(
-                      color: color.withValues(alpha: 0.6),
+                      color: color.withValues(alpha: 0.5),
                       blurRadius: 8,
                     )
                   ],
@@ -562,12 +581,12 @@ class LeetCode3DPieChartPainter extends CustomPainter {
     }
 
     draw3DArc(startAngle, easyAngle, const Color(0xFF00B8A3));
-    draw3DArc(startAngle + easyAngle, mediumAngle, const Color(0xFFFFC01E));
-    draw3DArc(startAngle + easyAngle + mediumAngle, hardAngle, const Color(0xFFFF375F));
+    draw3DArc(startAngle + easyAngle, mediumAngle, const Color(0xFF38BDF8));
+    draw3DArc(startAngle + easyAngle + mediumAngle, hardAngle, const Color(0xFF818CF8));
 
     drawTopArc(startAngle, easyAngle, const Color(0xFF00B8A3));
-    drawTopArc(startAngle + easyAngle, mediumAngle, const Color(0xFFFFC01E));
-    drawTopArc(startAngle + easyAngle + mediumAngle, hardAngle, const Color(0xFFFF375F));
+    drawTopArc(startAngle + easyAngle, mediumAngle, const Color(0xFF38BDF8));
+    drawTopArc(startAngle + easyAngle + mediumAngle, hardAngle, const Color(0xFF818CF8));
 
     final innerCorePaint = Paint()
       ..color = isDark ? const Color(0xFF151D2A) : Colors.white
@@ -601,7 +620,7 @@ class LeetCode3DPieChartPainter extends CustomPainter {
     final labelSpan = TextSpan(
       text: 'SOLVED',
       style: const TextStyle(
-        color: Color(0xFFFFA116),
+        color: Color(0xFF38BDF8),
         fontSize: 11,
         fontWeight: FontWeight.w800,
         letterSpacing: 1.2,
