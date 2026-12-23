@@ -88542,7 +88542,7 @@ wB(){var s=0,r=A.N(t.a),q,p=2,o=[],n,m,l,k,j
 var $async$wB=A.O(function(a,b){if(a===1){o.push(b)
 s=p}for(;;)switch(s){case 0:p=4
 s=7
-return A.H(A.aGF(A.e1("https://leetcode-stats-api.herokuapp.com/Jayesh901",0,null)).K9(B.o1),$async$wB)
+return A.H(A.aGF(A.e1("https://leetcode-stats-api.herokuapp.com/MOYmcq1WEc",0,null)).K9(B.o1),$async$wB)
 case 7:n=b
 if(n.b===200){l=n
 m=B.cX.f1(A.aGz(A.aFu(l.e)).f1(l.w))
@@ -88555,7 +88555,7 @@ s=6
 break
 case 4:p=3
 j=o.pop()
-l=A.aa(["status","success","totalSolved",150,"totalQuestions",3300,"easySolved",75,"totalEasy",820,"mediumSolved",60,"totalMedium",1750,"hardSolved",15,"totalHard",730,"acceptanceRate",68.5,"ranking",120500,"contributionPoints",450],t.N,t.z)
+l=A.aa(["status","success","totalSolved",120,"totalQuestions",3300,"easySolved",65,"totalEasy",820,"mediumSolved",45,"totalMedium",1750,"hardSolved",10,"totalHard",730,"acceptanceRate",65.4,"ranking",145e3,"contributionPoints",320],t.N,t.z)
 q=l
 s=1
 break
@@ -88578,7 +88578,7 @@ N(a){var s,r=null,q=A.Z(a),p=A.bx(a,r,t.w).w.a.a<768?20:60,o=A.Z(a).ax.a===B.B,n
 n=A.bh(r,A.aR("LEETCODE & ALGORITHMS",r,r,r,B.VF,r,r),B.n,r,r,new A.bc(r,r,r,m,r,new A.ee(B.bv,B.bI,B.b_,n,r,r),B.D),r,r,r,B.d_,r,r,r)
 m=A.aR("Live LeetCode Statistics",r,r,r,A.b2(r,r,o?B.h:B.x,r,r,r,r,r,r,r,r,32,r,r,B.b6,r,r,!0,r,-0.5,r,r,r,r,r,r),r,r)
 s=t.p
-m=A.co(A.b([n,B.bR,m,B.dk,new A.dV(B.dA,A.aR("Real-time problem solving data, global ranking, and algorithmic mastery fetched directly from LeetCode (@Jayesh901).",r,r,r,A.b2(r,r,o?B.aK:B.aq,r,r,r,r,r,r,r,r,16,r,r,r,r,1.5,!0,r,r,r,r,r,r,r,r),r,r),r)],s),B.S,B.v)
+m=A.co(A.b([n,B.bR,m,B.dk,new A.dV(B.dA,A.aR("Real-time problem solving data, global ranking, and algorithmic mastery fetched directly from LeetCode (@MOYmcq1WEc).",r,r,r,A.b2(r,r,o?B.aK:B.aq,r,r,r,r,r,r,r,r,16,r,r,r,r,1.5,!0,r,r,r,r,r,r,r,r),r,r),r)],s),B.S,B.v)
 n=this.d
 n===$&&A.a()
 return A.bh(r,A.co(A.b([m,B.dj,A.aBz(new A.asU(this,q.ax.a===B.B),n,t.a)],s),B.S,B.v),B.n,r,r,r,r,r,r,new A.an(p,60,p,60),r,r,r)},
@@ -88596,18 +88596,18 @@ if(a1.a===B.jD)return B.Dq
 s=a1.b
 if(s==null)s=A.q(t.N,t.z)
 r=s.h(0,"totalSolved")
-if(r==null)r=150
+if(r==null)r=120
 q=s.h(0,"easySolved")
-if(q==null)q=75
+if(q==null)q=65
 p=s.h(0,"mediumSolved")
-if(p==null)p=60
+if(p==null)p=45
 o=s.h(0,"hardSolved")
-if(o==null)o=15
+if(o==null)o=10
 n=A.atC(s.h(0,"acceptanceRate"))
 m=n==null?a:n
-if(m==null)m=68.5
+if(m==null)m=65.4
 l=s.h(0,"ranking")
-if(l==null)l=120500
+if(l==null)l=145e3
 n=this.b
 k=n?B.bM.aj(0.9):B.h.aj(0.95)
 j=A.bs(28)
@@ -88616,7 +88616,7 @@ h=A.b([new A.c0(0,B.ao,B.bZ.aj(0.15),B.lg,30)],t.F)
 g=A.bh(a,B.Hh,B.n,a,a,new A.bc(B.bZ.aj(0.2),a,a,A.bs(16),a,a,B.D),a,a,a,B.o6,a,a,a)
 f=t.p
 e=this.a
-g=A.dA(A.b([A.dA(A.b([g,B.lW,A.co(A.b([A.aR("LeetCode Profile",a,a,a,A.b2(a,a,n?B.h:B.x,a,a,a,a,a,a,a,a,20,a,a,B.bz,a,a,!0,a,a,a,a,a,a,a,a),a,a),B.Aa,B.Xt],f),B.S,B.v)],f),B.O,B.ad,B.v,0),A.a3l(B.oO,B.Xx,new A.asT(e),A.a3m(a,a,B.bZ,a,a,a,a,a,a,a,a,a,B.oa,a,new A.cw(A.bs(16),B.t),a,a,a,a,a))],f),B.O,B.dd,B.v,0)
+g=A.dA(A.b([A.dA(A.b([g,B.lW,A.co(A.b([A.aR("LeetCode Profile",a,a,a,A.b2(a,a,n?B.h:B.x,a,a,a,a,a,a,a,a,20,a,a,B.bz,a,a,!0,a,a,a,a,a,a,a,a),a,a),B.Aa,B.Xy],f),B.S,B.v)],f),B.O,B.ad,B.v,0),A.a3l(B.oO,B.Xw,new A.asT(e),A.a3m(a,a,B.bZ,a,a,a,a,a,a,a,a,a,B.oa,a,new A.cw(A.bs(16),B.t),a,a,a,a,a))],f),B.O,B.dd,B.v,0)
 d=A.qL(B.en,A.b([e.CZ(a0,"Total Solved",A.j(r),B.oL,B.bZ),e.CZ(a0,"Global Rank","#"+A.j(l),B.GX,B.W),e.CZ(a0,"Acceptance Rate",B.e.a8(m,1)+"%",B.H8,B.by)],f),20,20)
 c=s.h(0,"totalEasy")
 n=e.CY(a0,"Easy",q,c==null?800:c,B.E_)
@@ -88628,14 +88628,14 @@ k=A.bz(6e5,0)
 return A.f0(n,A.bz(2e5,0),k)},
 $S:558}
 A.asT.prototype={
-$0(){return this.a.y4("https://leetcode.com/Jayesh901/")},
+$0(){return this.a.y4("https://leetcode.com/u/MOYmcq1WEc/")},
 $S:0}
 A.Dx.prototype={
 al(){return new A.H7(A.b(["Home","About","Skills","LeetCode","Experience","Portfolio","Contact"],t.s))}}
 A.H7.prototype={
 Gt(a){this.ag(new A.asV(this,a))
 this.a.c.$1(a)},
-N(a){var s,r,q=this,p=null,o=A.Z(a).ax.a===B.B,n=A.bx(a,p,t.w).w.a.a<700,m=n?12:24,l=o?B.bM.aj(0.85):B.h.aj(0.9),k=A.bs(24),j=A.h2(o?B.h.aj(0.1):B.m.aj(0.06),1),i=A.b([new A.c0(0,B.ao,o?B.m.aj(0.4):B.m.aj(0.06),B.de,20)],t.F),h=t.p,g=A.b([A.f0(A.eY(A.p4(p,A.aDm(B.Xy,new A.asX()),B.aD,!1,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,new A.asY(q),p,p,p,p,p,p),p),p,A.bz(4e5,0))],h)
+N(a){var s,r,q=this,p=null,o=A.Z(a).ax.a===B.B,n=A.bx(a,p,t.w).w.a.a<700,m=n?12:24,l=o?B.bM.aj(0.85):B.h.aj(0.9),k=A.bs(24),j=A.h2(o?B.h.aj(0.1):B.m.aj(0.06),1),i=A.b([new A.c0(0,B.ao,o?B.m.aj(0.4):B.m.aj(0.06),B.de,20)],t.F),h=t.p,g=A.b([A.f0(A.eY(A.p4(p,A.aDm(B.Xx,new A.asX()),B.aD,!1,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,new A.asY(q),p,p,p,p,p,p),p),p,A.bz(4e5,0))],h)
 if(!n)g.push(A.dA(A.ax_(7,new A.asZ(q,o),!0,t.l7),B.O,B.ad,B.v,0))
 s=o?B.H_:B.GV
 r=o?B.Ew:B.W
@@ -88752,7 +88752,7 @@ h=A.b([],j)
 if(q!=null){g=B.W.aj(0.15)
 f=A.bs(12)
 h.push(A.bh(e,A.aR(q,e,e,e,B.AD,e,e),B.n,e,e,new A.bc(g,e,e,f,e,e,B.D),e,e,e,B.o5,e,e,e))}else h.push(B.aG)
-h.push(A.a3l(B.oO,B.Xv,new A.at1(this,r),A.a3m(e,e,B.W,e,e,e,e,e,e,e,e,e,B.G2,e,new A.cw(A.bs(14),B.t),e,e,e,e,e)))
+h.push(A.a3l(B.oO,B.Xu,new A.at1(this,r),A.a3m(e,e,B.W,e,e,e,e,e,e,e,e,e,B.G2,e,new A.cw(A.bs(14),B.t),e,e,e,e,e)))
 return A.bh(e,A.co(A.b([k,B.A9,i,B.A9,A.dA(h,B.O,B.dd,B.v,0)],j),B.S,B.v),B.n,e,e,new A.bc(o,e,m,n,l,e,B.D),e,e,e,B.ob,e,e,e)}}
 A.at2.prototype={
 $1(a){return J.d(J.fv(a,"fork"),!1)},
@@ -93946,8 +93946,8 @@ B.Dn=new A.xu(null,null,null,null,null,null,null)
 B.Do=new A.xv(null,null,null,null,null,null)
 B.bz=new A.fh(900)
 B.Vx=new A.m(!0,B.h,null,null,null,null,48,B.bz,null,2,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.Xu=new A.i7("JK",null,B.Vx,null,null,null,null,null,null)
-B.Dp=new A.js(B.a5,null,null,B.Xu,null)
+B.Xt=new A.i7("JK",null,B.Vx,null,null,null,null,null,null)
+B.Dp=new A.js(B.a5,null,null,B.Xt,null)
 B.oc=new A.an(40,40,40,40)
 B.a03=new A.ajt(0,"material")
 B.bZ=new A.z(1,1,0.6313725490196078,0.08627450980392157,B.f)
@@ -95942,8 +95942,8 @@ B.PB=new A.iY(null,null)
 B.cO=new A.aiP(1,"down")
 B.Hl=new A.iH(B.oL,null,B.h,null,null)
 B.RY=new A.ci(10,null,null,null)
-B.Xw=new A.i7("Redirecting to your email app & saving message!",null,null,null,null,null,null,null,null)
-B.Gi=new A.kO(1,B.kI,B.Xw,null)
+B.Xv=new A.i7("Redirecting to your email app & saving message!",null,null,null,null,null,null,null,null)
+B.Gi=new A.kO(1,B.kI,B.Xv,null)
 B.J0=s([B.Hl,B.RY,B.Gi],t.p)
 B.PC=new A.BA(B.ax,B.ad,B.v,B.O,null,B.cO,null,0,B.J0,null)
 B.PD=new A.BD(1333)
@@ -96556,14 +96556,14 @@ B.W1=new A.m(!0,B.x,null,".AppleSystemUIFont",null,null,null,null,null,null,null
 B.Wm=new A.m(!0,B.m,null,".AppleSystemUIFont",null,null,null,null,null,null,null,null,null,null,null,null,null,B.j,null,null,null,"blackRedwoodCity labelMedium",null,null,null,null)
 B.Ts=new A.m(!0,B.m,null,".AppleSystemUIFont",null,null,null,null,null,null,null,null,null,null,null,null,null,B.j,null,null,null,"blackRedwoodCity labelSmall",null,null,null,null)
 B.Xs=new A.dQ(B.Vb,B.U9,B.Vc,B.VI,B.TR,B.TZ,B.Us,B.VC,B.UE,B.W4,B.Tl,B.TD,B.W1,B.Wm,B.Ts)
-B.VM=new A.m(!0,B.bZ,null,null,null,null,14,B.aM,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.Xt=new A.i7("@Jayesh901",null,B.VM,null,null,null,null,null,null)
 B.Vr=new A.m(!0,B.h,null,null,null,null,13,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.Xv=new A.i7("View Repo",null,B.Vr,null,null,null,null,null,null)
+B.Xu=new A.i7("View Repo",null,B.Vr,null,null,null,null,null,null)
 B.Ve=new A.m(!0,B.h,null,null,null,null,null,B.aa,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.Xx=new A.i7("View Profile",null,B.Ve,null,null,null,null,null,null)
+B.Xw=new A.i7("View Profile",null,B.Ve,null,null,null,null,null,null)
 B.WZ=new A.m(!0,B.h,null,null,null,null,22,B.bz,null,-0.5,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.Xy=new A.i7("Jayesh.dev",null,B.WZ,null,null,null,null,null,null)
+B.Xx=new A.i7("Jayesh.dev",null,B.WZ,null,null,null,null,null,null)
+B.VM=new A.m(!0,B.bZ,null,null,null,null,14,B.aM,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
+B.Xy=new A.i7("@MOYmcq1WEc",null,B.VM,null,null,null,null,null,null)
 B.Xz=new A.i7("Get In Touch",null,B.AC,null,null,null,null,null,null)
 B.XA=new A.D_(0,"system")
 B.XB=new A.D_(1,"light")

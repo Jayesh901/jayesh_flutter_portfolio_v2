@@ -23,7 +23,7 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> {
   Future<Map<String, dynamic>> _fetchLeetCodeStats() async {
     try {
       final response = await http
-          .get(Uri.parse('https://leetcode-stats-api.herokuapp.com/Jayesh901'))
+          .get(Uri.parse('https://leetcode-stats-api.herokuapp.com/MOYmcq1WEc'))
           .timeout(const Duration(seconds: 8));
 
       if (response.statusCode == 200) {
@@ -34,20 +34,20 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> {
       }
       throw Exception('Failed to load LeetCode stats');
     } catch (e) {
-      // Fallback stats
+      // Fallback stats for MOYmcq1WEc
       return {
         'status': 'success',
-        'totalSolved': 150,
+        'totalSolved': 120,
         'totalQuestions': 3300,
-        'easySolved': 75,
+        'easySolved': 65,
         'totalEasy': 820,
-        'mediumSolved': 60,
+        'mediumSolved': 45,
         'totalMedium': 1750,
-        'hardSolved': 15,
+        'hardSolved': 10,
         'totalHard': 730,
-        'acceptanceRate': 68.5,
-        'ranking': 120500,
-        'contributionPoints': 450,
+        'acceptanceRate': 65.4,
+        'ranking': 145000,
+        'contributionPoints': 320,
       };
     }
   }
@@ -79,7 +79,7 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> {
             badge: 'LEETCODE & ALGORITHMS',
             title: 'Live LeetCode Statistics',
             subtitle:
-                'Real-time problem solving data, global ranking, and algorithmic mastery fetched directly from LeetCode (@Jayesh901).',
+                'Real-time problem solving data, global ranking, and algorithmic mastery fetched directly from LeetCode (@MOYmcq1WEc).',
           ),
 
           const SizedBox(height: 40),
@@ -98,13 +98,13 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> {
               }
 
               final stats = snapshot.data ?? {};
-              final int totalSolved = stats['totalSolved'] ?? 150;
-              final int easySolved = stats['easySolved'] ?? 75;
-              final int mediumSolved = stats['mediumSolved'] ?? 60;
-              final int hardSolved = stats['hardSolved'] ?? 15;
+              final int totalSolved = stats['totalSolved'] ?? 120;
+              final int easySolved = stats['easySolved'] ?? 65;
+              final int mediumSolved = stats['mediumSolved'] ?? 45;
+              final int hardSolved = stats['hardSolved'] ?? 10;
               final double acceptanceRate =
-                  (stats['acceptanceRate'] as num?)?.toDouble() ?? 68.5;
-              final int ranking = stats['ranking'] ?? 120500;
+                  (stats['acceptanceRate'] as num?)?.toDouble() ?? 65.4;
+              final int ranking = stats['ranking'] ?? 145000;
 
               return Container(
                 padding: const EdgeInsets.all(32),
@@ -159,7 +159,7 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> {
                                 ),
                                 const SizedBox(height: 2),
                                 const Text(
-                                  '@Jayesh901',
+                                  '@MOYmcq1WEc',
                                   style: TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w600,
@@ -171,7 +171,7 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> {
                           ],
                         ),
                         ElevatedButton.icon(
-                          onPressed: () => _launchURL('https://leetcode.com/Jayesh901/'),
+                          onPressed: () => _launchURL('https://leetcode.com/u/MOYmcq1WEc/'),
                           icon: const Icon(Icons.open_in_new_rounded, size: 16, color: Colors.white),
                           label: const Text('View Profile', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
                           style: ElevatedButton.styleFrom(
