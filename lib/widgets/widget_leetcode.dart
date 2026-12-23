@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:http/http.dart' as http;
@@ -11,13 +12,24 @@ class WidgetLeetCode extends StatefulWidget {
   State<WidgetLeetCode> createState() => _WidgetLeetCodeState();
 }
 
-class _WidgetLeetCodeState extends State<WidgetLeetCode> {
+class _WidgetLeetCodeState extends State<WidgetLeetCode> with SingleTickerProviderStateMixin {
   late Future<Map<String, dynamic>> _leetcodeFuture;
+  late AnimationController _animController;
 
   @override
   void initState() {
     super.initState();
     _leetcodeFuture = _fetchLeetCodeStats();
+    _animController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1500),
+    )..forward();
+  }
+
+  @override
+  void dispose() {
+    _animController.dispose();
+    super.dispose();
   }
 
   Future<Map<String, dynamic>> _fetchLeetCodeStats() async {
@@ -34,7 +46,7 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> {
       }
       throw Exception('Failed to load LeetCode stats');
     } catch (e) {
-      // Fallback stats for MOYmcq1WEc
+      // Fallback stats
       return {
         'status': 'success',
         'totalSolved': 120,
@@ -76,10 +88,10 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> {
           // Section Title Header
           _buildSectionHeader(
             context,
-            badge: 'LEETCODE & ALGORITHMS',
-            title: 'Live LeetCode Statistics',
+            badge: 'LEETCODE 3D PIE CHART',
+            title: 'Live Algorithmic Analytics',
             subtitle:
-                'Real-time problem solving data, global ranking, and algorithmic mastery fetched directly from LeetCode (@MOYmcq1WEc).',
+                'Interactive 3D/4D Pie Chart displaying live problem-solving breakdown, global rank, and difficulty distribution (@MOYmcq1WEc).',
           ),
 
           const SizedBox(height: 40),
@@ -140,7 +152,7 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> {
                                 borderRadius: BorderRadius.circular(16),
                               ),
                               child: const Icon(
-                                Icons.code_rounded,
+                                Icons.pie_chart_rounded,
                                 color: Color(0xFFFFA116),
                                 size: 30,
                               ),
@@ -150,7 +162,7 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'LeetCode Profile',
+                                  'LeetCode 3D Analytics',
                                   style: TextStyle(
                                     fontSize: 20,
                                     fontWeight: FontWeight.w900,
@@ -183,9 +195,75 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> {
                       ],
                     ),
 
-                    const SizedBox(height: 32),
+                    const SizedBox(height: 36),
 
-                    // Metrics Stat Cards Row / Grid
+                    // Main Content: 3D Pie Chart + Side Legend Metrics
+                    Flex(
+                      direction: isMobile ? Axis.vertical : Axis.horizontal,
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        // 3D Animated Pie Chart Painter
+                        SizedBox(
+                          width: isMobile ? 260 : 300,
+                          height: isMobile ? 260 : 300,
+                          child: AnimatedBuilder(
+                            animation: _animController,
+                            builder: (context, child) {
+                              return CustomPaint(
+                                painter: LeetCode3DPieChartPainter(
+                                  easy: easySolved.toDouble(),
+                                  medium: mediumSolved.toDouble(),
+                                  hard: hardSolved.toDouble(),
+                                  totalSolved: totalSolved,
+                                  animValue: _animController.value,
+                                  isDark: isDark,
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+
+                        if (isMobile) const SizedBox(height: 32),
+
+                        // Side Legend Breakdown Cards
+                        Expanded(
+                          flex: isMobile ? 0 : 1,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              _buildPieLegendCard(
+                                context,
+                                label: 'Easy Solved',
+                                count: easySolved,
+                                percentage: totalSolved > 0 ? (easySolved / totalSolved * 100).toStringAsFixed(1) : '0',
+                                color: const Color(0xFF00B8A3),
+                              ),
+                              const SizedBox(height: 14),
+                              _buildPieLegendCard(
+                                context,
+                                label: 'Medium Solved',
+                                count: mediumSolved,
+                                percentage: totalSolved > 0 ? (mediumSolved / totalSolved * 100).toStringAsFixed(1) : '0',
+                                color: const Color(0xFFFFC01E),
+                              ),
+                              const SizedBox(height: 14),
+                              _buildPieLegendCard(
+                                context,
+                                label: 'Hard Solved',
+                                count: hardSolved,
+                                percentage: totalSolved > 0 ? (hardSolved / totalSolved * 100).toStringAsFixed(1) : '0',
+                                color: const Color(0xFFFF375F),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(height: 36),
+
+                    // Metrics Stat Cards Row
                     Wrap(
                       spacing: 20,
                       runSpacing: 20,
@@ -194,19 +272,6 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> {
                         _buildMetricCard(context, 'Total Solved', '$totalSolved', Icons.check_circle_rounded, const Color(0xFFFFA116)),
                         _buildMetricCard(context, 'Global Rank', '#$ranking', Icons.emoji_events_rounded, const Color(0xFF6366F1)),
                         _buildMetricCard(context, 'Acceptance Rate', '${acceptanceRate.toStringAsFixed(1)}%', Icons.pie_chart_rounded, const Color(0xFF06B6D4)),
-                      ],
-                    ),
-
-                    const SizedBox(height: 36),
-
-                    // Difficulty Progress Bars
-                    Column(
-                      children: [
-                        _buildDifficultyBar(context, 'Easy', easySolved, stats['totalEasy'] ?? 800, const Color(0xFF00B8A3)),
-                        const SizedBox(height: 16),
-                        _buildDifficultyBar(context, 'Medium', mediumSolved, stats['totalMedium'] ?? 1700, const Color(0xFFFFC01E)),
-                        const SizedBox(height: 16),
-                        _buildDifficultyBar(context, 'Hard', hardSolved, stats['totalHard'] ?? 700, const Color(0xFFFF375F)),
                       ],
                     ),
                   ],
@@ -277,6 +342,85 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> {
     );
   }
 
+  Widget _buildPieLegendCard(
+    BuildContext context, {
+    required String label,
+    required int count,
+    required String percentage,
+    required Color color,
+  }) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+      decoration: BoxDecoration(
+        color: isDark ? const Color(0xFF0F172A) : Colors.grey[50],
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: color.withValues(alpha: 0.4), width: 1.5),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 14,
+                height: 14,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: color,
+                  boxShadow: [
+                    BoxShadow(
+                      color: color.withValues(alpha: 0.6),
+                      blurRadius: 8,
+                    )
+                  ],
+                ),
+              ),
+              const SizedBox(width: 12),
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.bold,
+                  color: isDark ? Colors.white : Colors.black87,
+                ),
+              ),
+            ],
+          ),
+          Row(
+            children: [
+              Text(
+                '$count',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w900,
+                  color: color,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.15),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Text(
+                  '$percentage%',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    color: color,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildMetricCard(
     BuildContext context,
     String label,
@@ -320,81 +464,140 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> {
       ),
     );
   }
+}
 
-  Widget _buildDifficultyBar(
-    BuildContext context,
-    String label,
-    int solved,
-    int total,
-    Color color,
-  ) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final double percentage = total > 0 ? (solved / total) : 0.0;
+class LeetCode3DPieChartPainter extends CustomPainter {
+  final double easy;
+  final double medium;
+  final double hard;
+  final int totalSolved;
+  final double animValue;
+  final bool isDark;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Row(
-              children: [
-                Container(
-                  width: 10,
-                  height: 10,
-                  decoration: BoxDecoration(shape: BoxShape.circle, color: color),
-                ),
-                const SizedBox(width: 8),
-                Text(
-                  label,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                    color: isDark ? Colors.grey[300] : Colors.grey[800],
-                  ),
-                ),
-              ],
-            ),
-            Text(
-              '$solved Solved',
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w800,
-                color: color,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        Stack(
-          children: [
-            Container(
-              height: 10,
-              width: double.infinity,
-              decoration: BoxDecoration(
-                color: isDark ? Colors.white.withValues(alpha: 0.08) : Colors.grey[200],
-                borderRadius: BorderRadius.circular(5),
-              ),
-            ),
-            FractionallySizedBox(
-              widthFactor: percentage.clamp(0.02, 1.0),
-              child: Container(
-                height: 10,
-                decoration: BoxDecoration(
-                  color: color,
-                  borderRadius: BorderRadius.circular(5),
-                  boxShadow: [
-                    BoxShadow(
-                      color: color.withValues(alpha: 0.4),
-                      blurRadius: 8,
-                    )
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-      ],
+  LeetCode3DPieChartPainter({
+    required this.easy,
+    required this.medium,
+    required this.hard,
+    required this.totalSolved,
+    required this.animValue,
+    required this.isDark,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = Offset(size.width / 2, size.height / 2);
+    final outerRadius = math.min(size.width, size.height) / 2 - 16;
+    final innerRadius = outerRadius * 0.62;
+
+    final double total = (easy + medium + hard);
+    if (total == 0) return;
+
+    final double easyAngle = (easy / total) * 2 * math.pi * animValue;
+    final double mediumAngle = (medium / total) * 2 * math.pi * animValue;
+    final double hardAngle = (hard / total) * 2 * math.pi * animValue;
+
+    double startAngle = -math.pi / 2;
+
+    const double depthOffset = 12.0;
+
+    void draw3DArc(double start, double sweep, Color color) {
+      final rect = Rect.fromCircle(center: center.translate(0, depthOffset), radius: outerRadius);
+      final innerRect = Rect.fromCircle(center: center.translate(0, depthOffset), radius: innerRadius);
+
+      final path = Path()
+        ..arcTo(rect, start, sweep, false)
+        ..arcTo(innerRect, start + sweep, -sweep, false)
+        ..close();
+
+      final darkColor = HSLColor.fromColor(color).withLightness(0.2).toColor();
+      final paint = Paint()
+        ..color = darkColor.withValues(alpha: 0.8)
+        ..style = PaintingStyle.fill;
+      canvas.drawPath(path, paint);
+    }
+
+    void drawTopArc(double start, double sweep, Color color) {
+      final rect = Rect.fromCircle(center: center, radius: outerRadius);
+      final innerRect = Rect.fromCircle(center: center, radius: innerRadius);
+
+      final path = Path()
+        ..arcTo(rect, start, sweep, false)
+        ..arcTo(innerRect, start + sweep, -sweep, false)
+        ..close();
+
+      final glowPaint = Paint()
+        ..color = color.withValues(alpha: 0.5)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 10);
+      canvas.drawPath(path, glowPaint);
+
+      final fillPaint = Paint()
+        ..color = color
+        ..style = PaintingStyle.fill;
+      canvas.drawPath(path, fillPaint);
+    }
+
+    draw3DArc(startAngle, easyAngle, const Color(0xFF00B8A3));
+    draw3DArc(startAngle + easyAngle, mediumAngle, const Color(0xFFFFC01E));
+    draw3DArc(startAngle + easyAngle + mediumAngle, hardAngle, const Color(0xFFFF375F));
+
+    drawTopArc(startAngle, easyAngle, const Color(0xFF00B8A3));
+    drawTopArc(startAngle + easyAngle, mediumAngle, const Color(0xFFFFC01E));
+    drawTopArc(startAngle + easyAngle + mediumAngle, hardAngle, const Color(0xFFFF375F));
+
+    final innerCorePaint = Paint()
+      ..color = isDark ? const Color(0xFF151D2A) : Colors.white
+      ..style = PaintingStyle.fill;
+    canvas.drawCircle(center, innerRadius - 2, innerCorePaint);
+
+    final borderCorePaint = Paint()
+      ..color = (isDark ? Colors.white : Colors.black).withValues(alpha: 0.1)
+      ..strokeWidth = 2.0
+      ..style = PaintingStyle.stroke;
+    canvas.drawCircle(center, innerRadius - 2, borderCorePaint);
+
+    final countSpan = TextSpan(
+      text: '$totalSolved',
+      style: TextStyle(
+        color: isDark ? Colors.white : Colors.black87,
+        fontSize: 26,
+        fontWeight: FontWeight.w900,
+      ),
     );
+    final countPainter = TextPainter(
+      text: countSpan,
+      textDirection: TextDirection.ltr,
+    );
+    countPainter.layout();
+    countPainter.paint(
+      canvas,
+      Offset(center.dx - countPainter.width / 2, center.dy - 16),
+    );
+
+    final labelSpan = TextSpan(
+      text: 'SOLVED',
+      style: const TextStyle(
+        color: Color(0xFFFFA116),
+        fontSize: 11,
+        fontWeight: FontWeight.w800,
+        letterSpacing: 1.2,
+      ),
+    );
+    final labelPainter = TextPainter(
+      text: labelSpan,
+      textDirection: TextDirection.ltr,
+    );
+    labelPainter.layout();
+    labelPainter.paint(
+      canvas,
+      Offset(center.dx - labelPainter.width / 2, center.dy + 12),
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant LeetCode3DPieChartPainter oldDelegate) {
+    return oldDelegate.animValue != animValue ||
+        oldDelegate.easy != easy ||
+        oldDelegate.medium != medium ||
+        oldDelegate.hard != hard;
   }
 }
