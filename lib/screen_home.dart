@@ -3,6 +3,7 @@ import 'widgets/widget_navigation.dart';
 import 'widgets/widget_hero.dart';
 import 'widgets/widget_about.dart';
 import 'widgets/widget_skills.dart';
+import 'widgets/widget_leetcode.dart';
 import 'widgets/widget_experience.dart';
 import 'widgets/widget_portfolio.dart';
 import 'widgets/widget_contact.dart';
@@ -16,7 +17,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final ScrollController _scrollController = ScrollController();
-  final List<GlobalKey> _sectionKeys = List.generate(6, (_) => GlobalKey());
+  final List<GlobalKey> _sectionKeys = List.generate(7, (_) => GlobalKey());
 
   void _scrollToSection(int index) {
     if (index >= 0 && index < _sectionKeys.length) {
@@ -94,14 +95,15 @@ class _HomeScreenState extends State<HomeScreen> {
                       children: [
                         WidgetHero(
                           key: _sectionKeys[0],
-                          onExploreTap: () => _scrollToSection(4),
-                          onContactTap: () => _scrollToSection(5),
+                          onExploreTap: () => _scrollToSection(5),
+                          onContactTap: () => _scrollToSection(6),
                         ),
                         WidgetAbout(key: _sectionKeys[1]),
                         WidgetSkills(key: _sectionKeys[2]),
-                        WidgetExperience(key: _sectionKeys[3]),
-                        WidgetPortfolio(key: _sectionKeys[4]),
-                        WidgetContact(key: _sectionKeys[5]),
+                        WidgetLeetCode(key: _sectionKeys[3]),
+                        WidgetExperience(key: _sectionKeys[4]),
+                        WidgetPortfolio(key: _sectionKeys[5]),
+                        WidgetContact(key: _sectionKeys[6]),
                         _buildFooter(context, isDark),
                       ],
                     ),

@@ -15,6 +15,7 @@ class _WidgetNavigationState extends State<WidgetNavigation> {
     'Home',
     'About',
     'Skills',
+    'LeetCode',
     'Experience',
     'Portfolio',
     'Contact',

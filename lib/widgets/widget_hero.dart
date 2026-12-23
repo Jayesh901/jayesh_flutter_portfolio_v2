@@ -162,7 +162,7 @@ class WidgetHero extends StatelessWidget {
 
           // Subtitle / Title
           Text(
-            'Senior Flutter Developer & Mobile Architect',
+            'Flutter Developer & Mobile Architect',
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: isMobile ? 18 : 24,
@@ -197,10 +197,12 @@ class WidgetHero extends StatelessWidget {
             children: [
               _buildTechChip(context, 'Flutter 3.x'),
               _buildTechChip(context, 'Dart'),
+              _buildTechChip(context, 'React'),
               _buildTechChip(context, 'Firebase'),
               _buildTechChip(context, 'BLoC / Provider'),
               _buildTechChip(context, 'REST APIs'),
               _buildTechChip(context, 'Clean Architecture'),
+
             ],
           ).animate().fadeIn(duration: 600.ms, delay: 400.ms),
 
