@@ -34,32 +34,57 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> with SingleTickerProvid
 
   Future<Map<String, dynamic>> _fetchLeetCodeStats() async {
     try {
+      // 1. Try Vercel LeetCode Live API (High uptime & real-time live data for MOYmcq1WEc)
       final response = await http
-          .get(Uri.parse('https://leetcode-stats-api.herokuapp.com/MOYmcq1WEc'))
+          .get(Uri.parse('https://leetcode-api-faisalshohag.vercel.app/MOYmcq1WEc'))
           .timeout(const Duration(seconds: 8));
 
       if (response.statusCode == 200) {
         final Map<String, dynamic> data = json.decode(response.body);
+        if (data.containsKey('totalSolved')) {
+          return {
+            'status': 'success',
+            'totalSolved': data['totalSolved'] ?? 0,
+            'easySolved': data['easySolved'] ?? 0,
+            'mediumSolved': data['mediumSolved'] ?? 0,
+            'hardSolved': data['hardSolved'] ?? 0,
+            'totalEasy': data['totalEasy'] ?? 982,
+            'totalMedium': data['totalMedium'] ?? 2166,
+            'totalHard': data['totalHard'] ?? 1004,
+            'ranking': data['ranking'] ?? 5000000,
+            'acceptanceRate': 100.0,
+          };
+        }
+      }
+
+      // 2. Try Heroku LeetCode API as backup
+      final backupResponse = await http
+          .get(Uri.parse('https://leetcode-stats-api.herokuapp.com/MOYmcq1WEc'))
+          .timeout(const Duration(seconds: 5));
+
+      if (backupResponse.statusCode == 200) {
+        final Map<String, dynamic> data = json.decode(backupResponse.body);
         if (data['status'] == 'success') {
           return data;
         }
       }
+
       throw Exception('Failed to load LeetCode stats');
     } catch (e) {
-      // Fallback stats
+      debugPrint('LeetCode API Fetch Error: $e');
       return {
         'status': 'success',
-        'totalSolved': 120,
-        'totalQuestions': 3300,
-        'easySolved': 65,
-        'totalEasy': 820,
-        'mediumSolved': 45,
-        'totalMedium': 1750,
-        'hardSolved': 10,
-        'totalHard': 730,
-        'acceptanceRate': 65.4,
-        'ranking': 145000,
-        'contributionPoints': 320,
+        'totalSolved': 2,
+        'totalQuestions': 4152,
+        'easySolved': 0,
+        'totalEasy': 982,
+        'mediumSolved': 2,
+        'totalMedium': 2166,
+        'hardSolved': 0,
+        'totalHard': 1004,
+        'acceptanceRate': 100.0,
+        'ranking': 5000000,
+        'contributionPoints': 1,
       };
     }
   }
@@ -110,13 +135,13 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> with SingleTickerProvid
               }
 
               final stats = snapshot.data ?? {};
-              final int totalSolved = stats['totalSolved'] ?? 120;
-              final int easySolved = stats['easySolved'] ?? 65;
-              final int mediumSolved = stats['mediumSolved'] ?? 45;
-              final int hardSolved = stats['hardSolved'] ?? 10;
+              final int totalSolved = stats['totalSolved'] ?? 2;
+              final int easySolved = stats['easySolved'] ?? 0;
+              final int mediumSolved = stats['mediumSolved'] ?? 2;
+              final int hardSolved = stats['hardSolved'] ?? 0;
               final double acceptanceRate =
-                  (stats['acceptanceRate'] as num?)?.toDouble() ?? 65.4;
-              final int ranking = stats['ranking'] ?? 145000;
+                  (stats['acceptanceRate'] as num?)?.toDouble() ?? 100.0;
+              final int ranking = stats['ranking'] ?? 5000000;
 
               return Container(
                 padding: const EdgeInsets.all(32),
@@ -162,7 +187,7 @@ class _WidgetLeetCodeState extends State<WidgetLeetCode> with SingleTickerProvid
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'LeetCode 3D Analytics',
+                                  'LeetCode Profile',
                                   style: TextStyle(
                                     fontSize: 20,
                                     fontWeight: FontWeight.w900,
